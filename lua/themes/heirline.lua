@@ -44,10 +44,14 @@ function M.get_heirline_color()
     -- stylua: ignore end
 end
 
+function M.get_mode_bg(self)
+    local raw = (type(self) == "table" and self.mode) or vim.fn.mode(1)
+    local mode = raw:sub(1, 1)
+    return mode_colors[mode] or "blue"
+end
+
 function M.get_mode_color(self)
-    local mode = self.mode:sub(1, 1) -- get only the first mode character
-    local bg, fg = mode_colors[mode], "black"
-    return { bg = bg, fg = fg }
+    return { bg = M.get_mode_bg(self), fg = "black" }
 end
 
 return M

@@ -1,3 +1,4 @@
+-- Human-friendly display labels for special panel/tool filetypes.
 local display_name = {
     snacks_picker_input = "snacks",
     snacks_dashboard    = "dashboard",
@@ -30,11 +31,11 @@ local display_name = {
     Glance              = "Glance",
     ["grug-far"]        = "search & replace",
     opencode_terminal   = "opencode",
-    opencode_ask        = "opencode"
+    opencode_ask        = "opencode",
 }
 
 return setmetatable({}, {
     __index = function(_, ft)
         return display_name[ft] or ft
-    end
+    end,
 })
