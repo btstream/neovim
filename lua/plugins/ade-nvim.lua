@@ -1,11 +1,11 @@
 return {
-    "btstream/ade.nvim",
-    -- dir = "~/Development/projects_for_opensource/acp.nvim",
-    -- dev = true,
+    -- "btstream/ade.nvim",
+    dir = "/home/lzc/Development/project_for_opensource/acp.nvim",
+    dev = true,
     dependencies = { "folke/edgy.nvim" }, -- 可选，但推荐
-    build = function()
-        require("ade.service.install").run()
-    end,
+    -- build = function()
+    --     require("ade.service.install").run()
+    -- end,
     enabled = function()
         return vim.fn.executable("opencode") == 1 or
             vim.fn.executable("claude") == 1 or

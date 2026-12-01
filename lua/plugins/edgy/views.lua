@@ -16,6 +16,7 @@ local pane = title.pane
 -- are defined, so they are matched by filetype after `extend` ran.
 local COEXIST_GROUPS = {
     ade = { "ade_chat", "ade_input" },
+    ade_teams = { "ade_team_members", "ade_team_files" }
 }
 
 local M = {}
@@ -144,12 +145,12 @@ function M.build()
             top = { size = 10 },
         },
         close_when_all_hidden = false,
-            icons = {
-                -- closed = " ",
-                -- open = " ",
-                closed = "",
-                open = "",
-            },
+        icons = {
+            -- closed = " ",
+            -- open = " ",
+            closed = "",
+            open = "",
+        },
         wo = {
             winfixwidth = false,
             winhighlight = "WinBar:EdgyWinBar,Normal:Normal",
@@ -187,7 +188,7 @@ function M.build()
         },
     }
     require("ade.integrations.edgy").extend(opts, {
-        team = { tree = "left", members = "left", board = "bottom" },
+        team = { tree = "left", members = "left", files = "left", board = "bottom" },
     })
     apply_groups(opts)
     return opts
