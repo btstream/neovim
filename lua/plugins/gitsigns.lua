@@ -66,7 +66,7 @@ return {
                             package.loaded.gitsigns.next_hunk()
                         end)
                         return "<Ignore>"
-                    end, { expr = true, buffer = buf })
+                    end, { expr = true, buffer = buf, desc = "Next git hunk" })
 
                     vim.keymap.set("n", "[c", function()
                         if vim.wo.diff then
@@ -76,7 +76,7 @@ return {
                             package.loaded.gitsigns.prev_hunk()
                         end)
                         return "<Ignore>"
-                    end, { expr = true, buffer = buf })
+                    end, { expr = true, buffer = buf, desc = "Prev git hunk" })
                 end
             end,
         }))
