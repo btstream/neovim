@@ -52,17 +52,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         if client:supports_method("textDocument/inlayHints") then
             inlay_hint(args.buf, true)
-            vim.api.nvim_create_autocmd("ModeChanged", {
-                buffer = args.buf,
-                group = vim.api.nvim_create_augroup("LspInlayHintForBuf_" .. args.buf, { clear = true }),
-                callback = function(ev)
-                    if ev.match == "n:i" then
-                        inlay_hint(args.buf, false)
-                    elseif ev.match == "i:n" then
-                        inlay_hint(args.buf, true)
-                    end
-                end,
-            })
+            -- vim.api.nvim_create_autocmd("ModeChanged", {
+            --     buffer = args.buf,
+            --     group = vim.api.nvim_create_augroup("LspInlayHintForBuf_" .. args.buf, { clear = true }),
+            --     callback = function(ev)
+            --         if ev.match == "n:i" then
+            --             inlay_hint(args.buf, false)
+            --         elseif ev.match == "i:n" then
+            --             inlay_hint(args.buf, true)
+            --         end
+            --     end,
+            -- })
         end
     end,
 })
