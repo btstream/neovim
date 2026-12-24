@@ -2,7 +2,7 @@ return {
     "btstream/ade.nvim",
     -- dir = "/home/lzc/Development/project_for_opensource/acp.nvim",
     -- dev = true,
-    dependencies = { "folke/edgy.nvim" }, -- 可选，但推荐
+    -- dependencies = { "folke/edgy.nvim" }, -- 可选，但推荐
     build = function()
         require("ade.service.install").run()
     end,
