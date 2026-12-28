@@ -47,12 +47,14 @@ return {
                     auto_show = true,
                     window = {
                         border = require("themes.borders").solid,
-                        winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None",
+                        winhighlight =
+                        "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None",
                     },
                 },
                 menu = {
                     border = require("themes.borders").solid,
-                    winhighlight = "Normal:BlinkCmpMenu,FloatBorder:BlinkCmpMenuBorder,CursorLine:BlinkCmpMenuSelection,Search:None",
+                    winhighlight =
+                    "Normal:BlinkCmpMenu,FloatBorder:BlinkCmpMenuBorder,CursorLine:BlinkCmpMenuSelection,Search:None",
                     draw = {
                         padding = 0,
                         columns = { { "kind_icon" }, { "label", gap = 1 } },
@@ -110,10 +112,9 @@ return {
                             -- in `@nospell` captures.
                             enable_in_context = function()
                                 local curpos = vim.api.nvim_win_get_cursor(0)
-                                local captures = vim.treesitter.get_captures_at_pos(
+                                local captures = vim.treesitter.get_captures(
                                     0,
-                                    curpos[1] - 1,
-                                    curpos[2] - 1
+                                    { curpos[1] - 1, curpos[2] - 1 }
                                 )
                                 local in_spell_capture = false
                                 for _, cap in ipairs(captures) do
