@@ -122,7 +122,7 @@ return {
                 },
             },
             signature = {
-                enabled = true,
+                enabled = false,
                 opts = {
                     border = {
                         text = { top = " 󰊕 Signature ", top_align = "center" },
