@@ -26,7 +26,30 @@ return {
         quickfile = { enabled = true },
         scope = { enabled = true },
         scroll = { enabled = true },
-        lazygit = require("plugins.snacks.lazygit")
+        lazygit = require("plugins.snacks.lazygit"),
+        styles = {
+            input = {
+                border = require("themes.borders").left_bar,
+                backdrop = false,
+            },
+            notification = {
+                border = require("themes.borders").left_bar,
+                wo = {
+                    winblend = 0,
+                },
+            },
+            notification_history = {
+                border = require("themes.borders").solid,
+                backdrop = 60,
+                wo = {
+                    winblend = 0,
+                    winhighlight = "Normal:SnacksNotifierHistory,NormalFloat:SnacksNotifierHistory,FloatBorder:SnacksNotifierHistoryBorder,FloatTitle:SnacksNotifierHistoryTitle",
+                },
+            },
+            lazygit = {
+                backdrop = 60,
+            },
+        },
         -- statuscolumn = { enabled = true },
         -- words = { enabled = true },
     },

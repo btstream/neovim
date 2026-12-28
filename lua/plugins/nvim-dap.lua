@@ -65,6 +65,9 @@ return {
         ---@diagnostic disable-next-line: missing-fields
         require("dapui").setup({
             icons = { expanded = "", collapsed = "", current_frame = "" },
+            floating = {
+                border = require("themes.borders").solid,
+            },
         })
         require("dap-python").setup()
     end,

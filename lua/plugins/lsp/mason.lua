@@ -30,7 +30,12 @@ if os.arch() ~= "arm64" then
     table.insert(_servers, "clangd")
 end
 
-require("mason").setup()
+require("mason").setup({
+    ui = {
+        border = require("themes.borders").solid,
+        backdrop = 60,
+    },
+})
 require("mason-tool-installer").setup({
     ensure_installed = _servers, -- ensure_installed,
     auto_update = true,

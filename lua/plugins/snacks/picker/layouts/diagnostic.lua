@@ -6,11 +6,11 @@ return {
         position = "bottom",
         border = "top",
         wo = {
-            winhighlight = "FloatBorder:VertSplit",
+            winhighlight = "FloatBorder:FloatBorder",
         },
         {
             win = "list",
-            wo = { winhighlight = "NormalFloat:Normal" },
+            wo = { winhighlight = "NormalFloat:NormalFloat" },
             bo = {
                 filetype = "snacks_diagnostics"
             }
@@ -18,7 +18,7 @@ return {
         {
             win = "input",
             height = 1,
-            wo = { winhighlight = "NormalFloat:Normal" },
+            wo = { winhighlight = "NormalFloat:NormalFloat" },
             bo = { filetype = "snacks_diagnostics" },
         },
         {

@@ -13,14 +13,17 @@ return {
         local orig_popup = popup.create
 
         popup.create = function(lines_spec, opts, id)
-            local winid, _ = orig_popup(lines_spec, opts, id)
-            vim.api.nvim_set_option_value(
-                "winhighlight",
-                "NormalFloat:GitSignHunkPreviewNormal,FloatBorder:GitSignHunkPreviewBorder",
-                {
-                    win = winid,
-                }
-            )
+            local winid, bufnr = orig_popup(lines_spec, opts, id)
+            if winid and vim.api.nvim_win_is_valid(winid) then
+                vim.api.nvim_set_option_value(
+                    "winhighlight",
+                    "Normal:GitSignHunkPreviewNormal,NormalFloat:GitSignHunkPreviewNormal,FloatBorder:GitSignHunkPreviewBorder",
+                    {
+                        win = winid,
+                    }
+                )
+            end
+            return winid, bufnr
         end
 
         require("gitsigns").setup(vim.tbl_extend("keep", opts, {
@@ -48,7 +51,7 @@ return {
             current_line_blame_formatter = "   <author>, <author_time:%Y-%m-%d> - <summary>  ",
             preview_config = {
                 -- Options passed to nvim_open_win
-                border = "rounded",
+                border = require("themes.borders").solid,
                 style = "minimal",
                 relative = "cursor",
                 row = 0,

@@ -80,7 +80,8 @@ return {
                     width = 18,
                 },
                 preview_window = {
-                    winhl = "NormalFloat:OutlinePreviewNormal",
+                    border = require("themes.borders").solid,
+                    winhl = "Normal:OutlinePreviewNormal,NormalFloat:OutlinePreviewNormal,FloatBorder:FloatBorderPreview",
                 },
                 symbols = {
                     icons = symbol_icons,

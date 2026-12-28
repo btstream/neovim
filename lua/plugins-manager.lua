@@ -28,6 +28,10 @@ end
 ---@diagnostic disable-next-line: different-requires
 require("lazy").setup({
     spec = spec,
+    ui = {
+        border = require("themes.borders").solid,
+        backdrop = 60,
+    },
     checker = {
         enabled = true,
         notify = false,

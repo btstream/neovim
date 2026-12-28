@@ -46,6 +46,7 @@ return {
             require("plugins.lsp.diagnostics")
         end
         return {
+            popup_border_style = require("themes.borders").solid,
             use_popups_for_input = false,
             enable_refresh_on_write = false,
             open_files_do_not_replace_types = {

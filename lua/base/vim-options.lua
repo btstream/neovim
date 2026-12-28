@@ -32,6 +32,7 @@ opt.listchars = {
 }
 opt.termguicolors = true
 opt.pumheight = 10
+opt.winborder = "solid"
 
 ----------------------------------------------------------------------
 --                              indent                              --

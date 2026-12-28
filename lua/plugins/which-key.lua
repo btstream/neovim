@@ -8,6 +8,12 @@ return {
     "folke/which-key.nvim",
     event = { "User BufReadRealFilePost" },
     opts = {
+        win = {
+            border = require("themes.borders").solid,
+            wo = {
+                winblend = 0,
+            },
+        },
         spec = {
             -- <C-k> tool prefix
             { "<C-k>b", desc = "Sidebar (Neo-tree)", icon = { icon = icons.file_explorer, color = "cyan" } },

@@ -3,15 +3,16 @@ local lsp_diagnostic_signs = require("themes.icons").lsp_diagnostic_signs
 local ns = vim.api.nvim_create_namespace("LspDiagnosticsFloatIcont")
 
 local float_opts = {
-    border = "rounded",
+    border = require("themes.borders").left_bar,
     focusable = false,
     close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
     header = "",
     title = " 󰩂 Diagnostics ",
+    title_pos = "center",
     source = "always",
     max_width = 180,
     winhighlight =
-    "NormalFloat:LspWinDiagnosticsNormal,FloatBorder:LspWinDiagnosticsBorder,FloatTitle:LspWinDiagnosticsTitle",
+    "Normal:LspWinDiagnosticsNormal,NormalFloat:LspWinDiagnosticsNormal,FloatBorder:LspWinDiagnosticsBorder,FloatTitle:LspWinDiagnosticsTitle",
 }
 
 local icons = {
@@ -22,10 +23,10 @@ local icons = {
 }
 
 local highlights = {
-    "Error",
-    "Warning",
-    "Information",
-    "Hint",
+    "DiagnosticError",
+    "DiagnosticWarn",
+    "DiagnosticInfo",
+    "DiagnosticHint",
 }
 
 -- from vim.runtime
@@ -91,7 +92,7 @@ local function open_float(_)
                 icon = " "
             end
             messages[#messages + 1] = " " .. icon .. " " .. m
-            hls[#hls + 1] = "LspDiagnosticsDefault" .. hl
+            hls[#hls + 1] = hl
         end
     end
 

@@ -38,9 +38,17 @@ return {
             backend = "external",
         },
         ui = {
+            choice = {
+                border = require("themes.borders").solid,
+            },
             render = {
                 lazy_syntax = true,
                 pagination = { enabled = true },
+            },
+        },
+        inline = {
+            window = {
+                border = require("themes.borders").left_bar,
             },
         },
         completion = {

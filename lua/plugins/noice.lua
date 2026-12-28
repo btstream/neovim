@@ -1,3 +1,5 @@
+local borders = require("themes.borders")
+
 return {
     "folke/noice.nvim",
     event = "VeryLazy",
@@ -36,13 +38,53 @@ return {
             notify = {
                 replace = true
             },
+            cmdline_popup = {
+                border = {
+                    style = borders.left_bar,
+                },
+            },
+            cmdline_input = {
+                border = {
+                    style = borders.left_bar,
+                    padding = { 0, 1 },
+                },
+            },
+            cmdline_popupmenu = {
+                border = {
+                    style = borders.solid,
+                    padding = { 0, 1 },
+                },
+                win_options = {
+                    winhighlight = {
+                        Normal = "NoicePopupmenu",
+                        NormalFloat = "NoicePopupmenu",
+                        FloatBorder = "NoicePopupmenuBorder",
+                        CursorLine = "NoicePopupmenuSelected",
+                    },
+                },
+            },
+            popupmenu = {
+                border = {
+                    style = borders.solid,
+                },
+                win_options = {
+                    winhighlight = {
+                        Normal = "NoicePopupmenu",
+                        NormalFloat = "NoicePopupmenu",
+                        FloatBorder = "NoicePopupmenuBorder",
+                        CursorLine = "NoicePopupmenuSelected",
+                    },
+                },
+            },
             confirm = {
                 border = {
+                    style = borders.left_bar,
                     text = { top = " 󰬚 Confirm ", top_align = "center" },
                 },
                 win_options = {
                     winhighlight = {
                         Normal = "NoiceConfirm",
+                        NormalFloat = "NoiceConfirm",
                         FloatBorder = "NoiceConfirmBorder",
                         FloatTitle = "NoiceConfirmTitle",
                     },
@@ -64,14 +106,41 @@ return {
                 ["vim.lsp.util.stylize_markdown"] = true,
                 ["cmp.entry.get_documentation"] = true,
             },
-            -- disable signature, use cmp for signature help
+            hover = {
+                opts = {
+                    border = {
+                        text = { top = " 󰬋 Documentation ", top_align = "center" },
+                    },
+                    win_options = {
+                        winhighlight = {
+                            Normal = "LspWinHoverNormal",
+                            NormalFloat = "LspWinHoverNormal",
+                            FloatBorder = "LspWinHoverBorder",
+                            FloatTitle = "LspWinHoverTitle",
+                        },
+                    },
+                },
+            },
             signature = {
                 enabled = true,
+                opts = {
+                    border = {
+                        text = { top = " 󰊕 Signature ", top_align = "center" },
+                    },
+                    win_options = {
+                        winhighlight = {
+                            Normal = "LspWinHoverNormal",
+                            NormalFloat = "LspWinHoverNormal",
+                            FloatBorder = "LspWinHoverBorder",
+                            FloatTitle = "LspWinSignatureTitle",
+                        },
+                    },
+                },
             },
             documentation = {
                 opts = {
                     border = {
-                        text = { top = " 󰬋 Documentation ", top_align = "center" },
+                        style = borders.solid,
                     },
                     size = {
                         max_width = "80",
@@ -81,6 +150,7 @@ return {
                     },
                     win_options = {
                         winhighlight = {
+                            Normal = "LspWinHoverNormal",
                             NormalFloat = "LspWinHoverNormal",
                             FloatBorder = "LspWinHoverBorder",
                             FloatTitle = "LspWinHoverTitle",
@@ -99,19 +169,6 @@ return {
         },
     },
     config = function(_, opts)
-        local M = require("noice.lsp.progress")
-        local orig = M.progress
-        -- disable lsp progress messages for null-ls
-        M.progress = function(data)
-            local client = vim.lsp.get_client_by_id(data.client_id)
-            local name = client.name
-
-            if name == "null-ls" then
-                return
-            end
-            orig(data)
-        end
-
         require("noice").setup(opts)
     end,
 }

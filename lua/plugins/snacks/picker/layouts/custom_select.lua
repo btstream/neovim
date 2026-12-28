@@ -1,33 +1,32 @@
+local borders = require("themes.borders")
+
 return {
     -- preview = false,
     layout = {
-        backdrop = true,
+        backdrop = false,
         relative = "editor",
         width = 0.3,
         min_width = 80,
         height = 0.3,
         min_height = 3,
         box = "vertical",
-        border = "rounded",
-        title = "{title}",
-        title_pos = "center",
-        wo = {
-            winhighlight = "FloatBorder:LspWinCodeActionBorder,FloatTitle:LspWinCodeActionTitle",
-        },
+        border = "none",
         {
             win = "input",
             height = 1,
-            border = "bottom",
+            border = borders.left_bar,
+            title = "{title}",
+            title_pos = "center",
             wo = {
-                winhighlight = "FloatBorder:LspWinCodeActionBorder,NormalFloat:Normal"
-            }
+                winhighlight = "Normal:FloatSurfaceInput,NormalFloat:FloatSurfaceInput,FloatBorder:LspWinCodeActionBorder,FloatTitle:LspWinCodeActionTitle",
+            },
         },
         {
             win = "list",
-            border = "none",
+            border = borders.solid,
             wo = {
-                winhighlight = "NormalFloat:Normal"
-            }
+                winhighlight = "Normal:NormalFloat,NormalFloat:NormalFloat,FloatBorder:FloatBorder",
+            },
         },
         -- { win = "preview", title = "{preview}", height = 0.4, border = "top" },
     },

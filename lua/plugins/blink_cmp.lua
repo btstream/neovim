@@ -43,8 +43,16 @@ return {
             },
 
             completion = {
-                documentation = { auto_show = true },
+                documentation = {
+                    auto_show = true,
+                    window = {
+                        border = require("themes.borders").solid,
+                        winhighlight = "Normal:BlinkCmpDoc,FloatBorder:BlinkCmpDocBorder,CursorLine:BlinkCmpDocCursorLine,Search:None",
+                    },
+                },
                 menu = {
+                    border = require("themes.borders").solid,
+                    winhighlight = "Normal:BlinkCmpMenu,FloatBorder:BlinkCmpMenuBorder,CursorLine:BlinkCmpMenuSelection,Search:None",
                     draw = {
                         padding = 0,
                         columns = { { "kind_icon" }, { "label", gap = 1 } },

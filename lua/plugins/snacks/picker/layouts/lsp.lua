@@ -1,16 +1,19 @@
+local borders = require("themes.borders")
+
 return {
     layout = {
-        backdrop = false,
+        backdrop = 60,
         relative = "editor",
         box = "horizontal",
-        height = 0.5,
-        border = { "▁", "▁", "▁", "", "▔", "▔", "▔", "" },
-        wo = {
-            winhighlight = "FloatBorder:LspRefDefPreviewBorder",
-        },
+        width = 0.8,
+        min_width = 120,
+        height = 0.6,
         {
             win = "preview",
-            width = .75,
+            border = borders.solid,
+            title = "{preview}",
+            title_pos = "left",
+            width = 0.7,
             wo = {
                 winbar = ""
             },
@@ -20,9 +23,13 @@ return {
             {
                 win = "input",
                 height = 1,
+                border = borders.left_bar,
+                title = "{flags} {title}",
+                title_pos = "center",
             },
             {
                 win = "list",
+                border = borders.solid,
             }
         }
     }

@@ -5,6 +5,24 @@ return {
             "builtin",
             "btstream.python",
         },
+        form = {
+            border = require("themes.borders").solid,
+            win_opts = {
+                winblend = 0,
+            },
+        },
+        confirm = {
+            border = require("themes.borders").solid,
+            win_opts = {
+                winblend = 0,
+            },
+        },
+        task_win = {
+            border = require("themes.borders").solid,
+            win_opts = {
+                winblend = 0,
+            },
+        },
     },
     config = function(_, opts)
         require("overseer").setup(opts)
